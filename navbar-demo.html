@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Navbar - Demo & Reference</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 2rem;
+        }
+
+        .demo-section {
+            background: white;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .demo-title {
+            background: #3498db;
+            color: white;
+            padding: 1rem 1.5rem;
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .demo-content {
+            padding: 2rem;
+        }
+
+        .code-block {
+            background: #f8f9fa;
+            border-left: 4px solid #3498db;
+            padding: 1rem;
+            margin: 1rem 0;
+            overflow-x: auto;
+        }
+
+        .code-block code {
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            color: #2c3e50;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 1rem;
+            border-radius: 6px;
+            margin: 1rem 0;
+            border-left: 4px solid #ffc107;
+        }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .feature-list li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+        }
+
+        .feature-list li:before {
+            content: "✓ ";
+            color: #27ae60;
+            font-weight: bold;
+            margin-left: -1.5rem;
+            margin-right: 0.5rem;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            border: 1px solid #ddd;
+            padding: 0.75rem;
+            text-align: left;
+        }
+
+        .comparison-table th {
+            background: #3498db;
+            color: white;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .visualization {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 1.5rem;
+            border-radius: 6px;
+            font-family: monospace;
+            margin: 1rem 0;
+            overflow-x: auto;
+        }
+
+        .javascript-demo {
+            background: white;
+            border: 2px solid #3498db;
+            padding: 1rem;
+            border-radius: 6px;
+            margin: 1rem 0;
+        }
+
+        .js-explanation {
+            background: #e8f4f8;
+            padding: 1rem;
+            border-radius: 6px;
+            margin: 1rem 0;
+            border-left: 4px solid #3498db;
+        }
+
+        button {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 1rem;
+        }
+
+        button:hover {
+            background: #2980b9;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 1rem 0;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .breakpoint-badge {
+            display: inline-block;
+            background: #3498db;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-right: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📱 Responsive Navbar - Complete Guide</h1>
+
+        <div class="demo-section">
+            <div class="demo-title">HTML Structure</div>
+            <div class="demo-content">
+                <p>The navbar uses semantic HTML5 with proper ARIA labels:</p>
+                
+                <div class="code-block"><code>&lt;header class="header"&gt;
+    &lt;nav class="navbar"&gt;
+        &lt;div class="nav-container"&gt;
+            &lt;!-- Logo --&gt;
+            &lt;div class="logo"&gt;YourBrand&lt;/div&gt;
+            
+            &lt;!-- Hamburger Button (Mobile) --&gt;
+            &lt;button class="hamburger" id="hamburger-menu" 
+                    aria-label="Toggle navigation menu"&gt;
+                &lt;span&gt;&lt;/span&gt;
+                &lt;span&gt;&lt;/span&gt;
+                &lt;span&gt;&lt;/span&gt;
+            &lt;/button&gt;
+            
+            &lt;!-- Navigation Menu --&gt;
+            &lt;ul class="nav-menu" id="nav-menu"&gt;
+                &lt;li&gt;&lt;a href="#home"&gt;Home&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#features"&gt;Features&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#about"&gt;About&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#portfolio"&gt;Portfolio&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#contact"&gt;Contact&lt;/a&gt;&lt;/li&gt;
+            &lt;/ul&gt;
+        &lt;/div&gt;
+    &lt;/nav&gt;
+&lt;/header&gt;</code></div>
+
+                <div class="highlight">
+                    <strong>Key Points:</strong>
+                    <ul class="feature-list">
+                        <li>Semantic HTML5 elements (header, nav)</li>
+                        <li>ARIA labels for accessibility</li>
+                        <li>Three spans for hamburger animation</li>
+                        <li>Smooth navigation links</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <div class="demo-title"><span class="breakpoint-badge">Mobile</span>CSS - Mobile First (< 768px)</div>
+            <div class="demo-content">
+                <p>Base styles optimized for mobile devices:</p>
+
+                <div class="code-block"><code>/* Navbar Container - Flexbox Layout */
+.nav-container {
+    display: flex;                      /* Enable flexbox */
+    justify-content: space-between;     /* Logo left, menu right */
+    align-items: center;                /* Vertical centering */
+}
+
+.hamburger {
+    display: flex;                      /* Visible on mobile */
+    flex-direction: column;
+    gap: 0.4rem;
+    cursor: pointer;
+}
+
+.nav-menu {
+    display: none;                      /* Hidden on mobile */
+    position: absolute;
+    top: 100%;
+    background-color: #2c3e50;
+    flex-direction: column;             /* Stack vertically */
+}
+
+.nav-menu.active {
+    display: flex;                      /* Show on click */
+}</code></div>
+
+                <div class="visualization">
+MOBILE LAYOUT (< 768px)
+┌─────────────────────────────────┐
+│ YourBrand          ☰            │  ← Hamburger visible
+└─────────────────────────────────┘
+        ↓ (User clicks hamburger)
+┌─────────────────────────────────┐
+│ YourBrand          ✕            │  ← Icon transforms to X
+├─────────────────────────────────┤
+│ Home                            │
+├─────────────────────────────────┤
+│ Features                        │  ← Menu appears vertically
+├─────────────────────────────────┤
+│ About                           │
+└─────────────────────────────────┘
+                </div>
+
+                <div class="highlight">
+                    <strong>Mobile Features:</strong>
+                    <ul class="feature-list">
+                        <li>Hamburger menu visible in top-right</li>
+                        <li>Menu hidden by default (display: none)</li>
+                        <li>Menu appears below header when clicked</li>
+                        <li>Touch-friendly button sizes (44px+)</li>
+                        <li>Full-width menu items for easy tapping</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <div class="demo-title"><span class="breakpoint-badge">Tablet</span>CSS - Tablet & Desktop (768px+)</div>
+            <div class="demo-content">
+                <p>Responsive transformation at 768px breakpoint:</p>
+
+                <div class="code-block"><code>@media (min-width: 768px) {
+    /* HIDE Hamburger */
+    .hamburger {
+        display: none;                  /* Hidden on tablet+ */
+    }
+
+    /* SHOW and transform menu to horizontal */
+    .nav-menu {
+        display: flex !important;       /* Always visible */
+        position: static;               /* Not absolute */
+        flex-direction: row;            /* Horizontal layout */
+        background-color: transparent;  /* No background */
+    }
+
+    /* Remove dividers from horizontal menu */
+    .nav-menu li {
+        border-bottom: none;
+    }
+
+    /* Adjust link spacing */
+    .nav-menu a {
+        padding: 0.75rem 1.5rem;        /* Horizontal padding */
+    }
+}</code></div>
+
+                <div class="visualization">
+TABLET+ LAYOUT (768px+)
+┌────────────────────────────────────────────┐
+│ YourBrand  │ Home │ Features │ About │ ... │
+└────────────────────────────────────────────┘
+
+FEATURES:
+• Hamburger hidden
+• Menu always visible as horizontal row
+• Logo on left, menu items in row after
+• Even spacing between items
+• Responsive to larger screens
+                </div>
+
+                <div class="highlight">
+                    <strong>Tablet+ Features:</strong>
+                    <ul class="feature-list">
+                        <li>Hamburger button hidden</li>
+                        <li>Menu always visible</li>
+                        <li>Horizontal (row) layout</li>
+                        <li>Transparent background</li>
+                        <li>Professional spacing between links</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 4: Hamburger Animation -->
+        <div class="demo-section">
+            <div class="demo-title">Hamburger Animation - Transforming ☰ → ✕</div>
+            <div class="demo-content">
+                <p>The hamburger icon animates smoothly using CSS transforms:</p>
+
+                <div class="code-block"><code>/* Hamburger Lines Animation */
+.hamburger.active span:nth-child(1) {
+    transform: rotate(45deg) translateY(10px);   /* Top line: ↙ */
+}
+
+.hamburger.active span:nth-child(2) {
+    opacity: 0;                                  /* Middle: hidden */
+}
+
+.hamburger.active span:nth-child(3) {
+    transform: rotate(-45deg) translateY(-10px); /* Bottom: ↖ */
+}</code></div>
+
+                <div class="visualization">
+ANIMATION STATES:
+
+Initial (Closed):
+┌─────┐  span 1
+├─────┤  span 2
+└─────┘  span 3
+
+Active (Open):
+    ↙      span 1 (rotated 45deg)
+         span 2 (hidden)
+    ↖      span 3 (rotated -45deg)
+
+Result: Creates X shape visually
+                </div>
+
+                <div class="highlight">
+                    <strong>Animation Details:</strong>
+                    <ul class="feature-list">
+                        <li>Smooth 0.3s transition timing</li>
+                        <li>GPU-accelerated transform (performant)</li>
+                        <li>No repaints or reflows</li>
+                        <li>Works on all modern browsers</li>
+                        <li>Visual feedback for user interaction</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 5: JavaScript Implementation -->
+        <div class="demo-section">
+            <div class="demo-title">JavaScript - Menu Toggle Logic</div>
+            <div class="demo-content">
+                <p>Simple JavaScript handles the hamburger menu interaction:</p>
+
+                <div class="code-block"><code>// Get DOM elements
+const hamburger = document.getElementById('hamburger-menu');
+const navMenu = document.getElementById('nav-menu');
+const navLinks = navMenu.querySelectorAll('a');
+
+// 1. Toggle menu on hamburger click
+hamburger.addEventListener('click', function() {
+    hamburger.classList.toggle('active');    // Animate icon
+    navMenu.classList.toggle('active');      // Show/hide menu
+});
+
+// 2. Close menu when a link is clicked
+navLinks.forEach(link => {
+    link.addEventListener('click', function() {
+        hamburger.classList.remove('active');
+        navMenu.classList.remove('active');
+    });
+});
+
+// 3. Close menu when clicking outside
+document.addEventListener('click', function(event) {
+    if (!event.target.closest('.navbar')) {
+        hamburger.classList.remove('active');
+        navMenu.classList.remove('active');
+    }
+});
+</code></div>
+
+                <div class="js-explanation">
+                    <strong>How it Works:</strong>
+                    <ol style="padding-left: 1.5rem;">
+                        <li><strong>Toggle on Click:</strong> When user clicks hamburger, .active class is added/removed</li>
+                        <li><strong>CSS Changes:</strong> CSS uses .active selector to change styles</li>
+                        <li><strong>Animation Triggered:</strong> CSS transitions animate the transform</li>
+                        <li><strong>Close on Link Click:</strong> Removes .active when user navigates</li>
+                        <li><strong>Close on Outside Click:</strong> Removes .active when clicking elsewhere</li>
+                    </ol>
+                </div>
+
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Event</th>
+                            <th>Action</th>
+                            <th>Result</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Click Hamburger</td>
+                            <td>Toggle .active class</td>
+                            <td>Menu opens/closes, icon animates</td>
+                        </tr>
+                        <tr>
+                            <td>Click Menu Link</td>
+                            <td>Remove .active class</td>
+                            <td>Menu closes, navigates to section</td>
+                        </tr>
+                        <tr>
+                            <td>Click Outside</td>
+                            <td>Remove .active class</td>
+                            <td>Menu closes silently</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Section 6: Responsive Breakpoints -->
+        <div class="demo-section">
+            <div class="demo-title">Responsive Breakpoints Overview</div>
+            <div class="demo-content">
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Breakpoint</th>
+                            <th>Screen Size</th>
+                            <th>Hamburger</th>
+                            <th>Menu Layout</th>
+                            <th>Position</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Mobile</strong></td>
+                            <td>&lt; 768px</td>
+                            <td>Visible</td>
+                            <td>Vertical</td>
+                            <td>Absolute</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Tablet</strong></td>
+                            <td>768px - 1023px</td>
+                            <td>Hidden</td>
+                            <td>Horizontal</td>
+                            <td>Static</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Desktop</strong></td>
+                            <td>1024px - 1439px</td>
+                            <td>Hidden</td>
+                            <td>Horizontal</td>
+                            <td>Static</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Large Desktop</strong></td>
+                            <td>≥ 1440px</td>
+                            <td>Hidden</td>
+                            <td>Horizontal</td>
+                            <td>Static</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Section 7: Accessibility Features -->
+        <div class="demo-section">
+            <div class="demo-title">♿ Accessibility Features</div>
+            <div class="demo-content">
+                <div class="highlight">
+                    <strong>Semantic HTML:</strong>
+                    <ul class="feature-list">
+                        <li>Proper &lt;header&gt; and &lt;nav&gt; elements</li>
+                        <li>Role attribute for navigation</li>
+                        <li>aria-label on hamburger button</li>
+                        <li>aria-expanded attribute (can be added)</li>
+                    </ul>
+                </div>
+
+                <div class="highlight">
+                    <strong>Keyboard Navigation:</strong>
+                    <ul class="feature-list">
+                        <li>Tab key navigates through links</li>
+                        <li>Enter/Space activates button</li>
+                        <li>Proper focus management</li>
+                        <li>Focus visible on interactive elements</li>
+                    </ul>
+                </div>
+
+                <div class="highlight">
+                    <strong>Touch & Mobile:</strong>
+                    <ul class="feature-list">
+                        <li>44px minimum touch targets</li>
+                        <li>No hover-only content</li>
+                        <li>Active states for feedback</li>
+                        <li>-webkit-tap-highlight-color removed</li>
+                    </ul>
+                </div>
+
+                <div class="highlight">
+                    <strong>Screen Readers:</strong>
+                    <ul class="feature-list">
+                        <li>Semantic markup announced properly</li>
+                        <li>Button purpose clear</li>
+                        <li>Navigation landmarks available</li>
+                        <li>Link text is meaningful</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 8: Best Practices -->
+        <div class="demo-section">
+            <div class="demo-title">💡 Best Practices & Tips</div>
+            <div class="demo-content">
+                <div class="grid-2">
+                    <div>
+                        <h3>Do's ✓</h3>
+                        <ul class="feature-list">
+                            <li>Use semantic HTML</li>
+                            <li>Mobile-first approach</li>
+                            <li>CSS for styling, JS for behavior</li>
+                            <li>Touch-friendly sizing</li>
+                            <li>Test on real devices</li>
+                            <li>Use CSS variables</li>
+                            <li>Add ARIA labels</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Don'ts ✗</h3>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="padding: 0.5rem 0; padding-left: 1.5rem;">❌ Don't hide content on mobile</li>
+                            <li style="padding: 0.5rem 0; padding-left: 1.5rem;">❌ Don't use fixed widths</li>
+                            <li style="padding: 0.5rem 0; padding-left: 1.5rem;">❌ Don't forget viewport tag</li>
+                            <li style="padding: 0.5rem 0; padding-left: 1.5rem;">❌ Don't use too many breakpoints</li>
+                            <li style="padding: 0.5rem 0; padding-left: 1.5rem;">❌ Don't forget accessibility</li>
+                            <li style="padding: 0.5rem 0; padding-left: 1.5rem;">❌ Don't use inline styles</li>
+                            <li style="padding: 0.5rem 0; padding-left: 1.5rem;">❌ Don't make buttons too small</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 9: Testing Checklist -->
+        <div class="demo-section">
+            <div class="demo-title">🧪 Testing Checklist</div>
+            <div class="demo-content">
+                <h3>Mobile (< 768px)</h3>
+                <ul class="feature-list">
+                    <li>Hamburger button visible</li>
+                    <li>Menu hidden by default</li>
+                    <li>Hamburger animates to X on click</li>
+                    <li>Menu items visible when open</li>
+                    <li>Click outside closes menu</li>
+                    <li>Links navigate to sections</li>
+                    <li>No horizontal scrolling</li>
+                </ul>
+
+                <h3 style="margin-top: 1.5rem;">Tablet/Desktop (768px+)</h3>
+                <ul class="feature-list">
+                    <li>Hamburger hidden</li>
+                    <li>Menu always visible</li>
+                    <li>Menu horizontal layout</li>
+                    <li>All links accessible</li>
+                    <li>Hover effects smooth</li>
+                    <li>Professional spacing</li>
+                    <li>Responsive to all sizes</li>
+                </ul>
+
+                <h3 style="margin-top: 1.5rem;">All Devices</h3>
+                <ul class="feature-list">
+                    <li>Text readable (dark on light)</li>
+                    <li>No console errors</li>
+                    <li>Keyboard navigation works</li>
+                    <li>Touch targets adequate</li>
+                    <li>Images load correctly</li>
+                    <li>Animations smooth</li>
+                    <li>Performance good</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Section 10: Quick Reference -->
+        <div class="demo-section">
+            <div class="demo-title">📖 Quick Reference</div>
+            <div class="demo-content">
+                <h3>File Locations</h3>
+                <ul class="feature-list">
+                    <li><strong>HTML:</strong> index.html (lines 10-47)</li>
+                    <li><strong>CSS:</strong> styles.css (lines 95-185 + 605-625)</li>
+                    <li><strong>JS:</strong> script.js (lines 1-50)</li>
+                    <li><strong>Guide:</strong> NAVBAR-GUIDE.md</li>
+                </ul>
+
+                <h3 style="margin-top: 1.5rem;">Key CSS Classes</h3>
+                <ul class="feature-list">
+                    <li><code>.header</code> - Main header wrapper</li>
+                    <li><code>.navbar</code> - Navbar container</li>
+                    <li><code>.nav-container</code> - Flexbox layout</li>
+                    <li><code>.hamburger</code> - Menu button</li>
+                    <li><code>.hamburger.active</code> - Animated state</li>
+                    <li><code>.nav-menu</code> - Menu list</li>
+                    <li><code>.nav-menu.active</code> - Visible state</li>
+                </ul>
+
+                <h3 style="margin-top: 1.5rem;">Key JavaScript</h3>
+                <ul class="feature-list">
+                    <li><code>classList.toggle()</code> - Add/remove classes</li>
+                    <li><code>addEventListener()</code> - Listen for clicks</li>
+                    <li><code>closest()</code> - Find parent element</li>
+                    <li><code>querySelectorAll()</code> - Get multiple elements</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
